@@ -1,0 +1,44 @@
+GPS bracket 0.061838 0.0
+79+0mm flange 0.0 1.0
+79+0.3mm flange 0.0 0.7
+79+0.5mm flange 0.0 0.5
+81+0mm flange 0.0 0.607313
+81+0.3mm flange 0.0 0.307756
+81+0.5mm flange 0.0 0.108435
+PCB(-5, 5, 0) 390618.583164 2.449955
+PCB(0, 5, 0) 390618.583164 0.17278
+PCB(0, 0, 0) 390618.583164 0.199952
+PCB(-5, 16, 0) 390618.583164 2.37278
+PCB(-5, 69, 0) 390618.583164 2.37278
+handle -20 R2 vs 210 0.0 12.0
+handle -20 R3.5 vs 210 0.0 10.5
+handle -20 R2 vs 211 0.0 0.1
+handle -20 R3.5 vs 211 0.0 0.0
+handle 20 R2 vs 210 0.0 12.0
+handle 20 R3.5 vs 210 0.0 10.5
+handle 20 R2 vs 211 0.0 0.1
+handle 20 R3.5 vs 211 0.0 0.0
+DEC 0 hole 1 R2 2.864996 0.0
+DEC 0 hole 1 R3.5 0.003328 0.0
+DEC 0 hole 2 R2 2.865001 0.0
+DEC 0 hole 2 R3.5 0.003329 0.0
+DEC 0 hole 3 R2 2.865016 0.0
+DEC 0 hole 3 R3.5 0.003334 0.0
+DEC 0 hole 4 R2 2.865027 0.0
+DEC 0 hole 4 R3.5 0.003338 0.0
+DEC 0 hole 5 R2 2.865023 0.0
+DEC 0 hole 5 R3.5 0.003336 0.0
+DEC 0 hole 6 R2 2.865007 0.0
+DEC 0 hole 6 R3.5 0.003331 0.0
+DEC 2.5 hole 1 R2 0.0 0.149998
+DEC 2.5 hole 1 R3.5 0.0 0.0
+DEC 2.5 hole 2 R2 0.0 0.149998
+DEC 2.5 hole 2 R3.5 0.0 0.0
+DEC 2.5 hole 3 R2 0.0 0.149998
+DEC 2.5 hole 3 R3.5 0.0 0.0
+DEC 2.5 hole 4 R2 0.0 0.149998
+DEC 2.5 hole 4 R3.5 0.0 0.0
+DEC 2.5 hole 5 R2 0.0 0.149998
+DEC 2.5 hole 5 R3.5 0.0 0.0
+DEC 2.5 hole 6 R2 0.0 0.149998
+DEC 2.5 hole 6 R3.5 0.0 0.0

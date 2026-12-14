@@ -1,0 +1,8 @@
+*.step -text
+*.csv -text
+*.gz binary
+*.pdf binary
+docs/index.html -text linguist-generated=true
+tooling/data.json linguist-generated=true
+tooling/three.module.min.js linguist-vendored=true
+tooling/OrbitControls.js linguist-vendored=true
