@@ -727,7 +727,7 @@ for(const [name,...ids] of [
 ['输入法兰',49,145],['油封',50,146],['步进电机',51,147],['8 mm 传动轴',53,150],['20 齿同步轮',54,60,149],['制动片',55],['六角接合器',56],['制动器隔套',57],['制动器本体',58],['5 mm D 轴',59],['RA 同步带 · 178',61],['RA 传动板',62],['电机铜柱',63,65,67,153,155,157],['制动器铜柱',69,70,73],['40 齿同步轮',71,159],['制动器轴承座',72],['M4 支撑柱',74,75,160,162],['传动轴承座',76,161],['M3×8',...range(77,85),168,169,170],['5×13×3 轴承',86],['制动器螺钉 · 模型 M3×12',87,88,89],['8×12×3.5 轴承',90,167],['M4×8',91,93,163,165,186,187,188,189],['5×9×3 轴承',95],['DEC 同步带 · 140',151],['DEC 传动板',152],['RA 外壳侧板',171],['DEC 外壳底板',172],['四方螺母',...range(173,176)],['M4×20',...range(177,181),...range(190,201)],['M4×12',...range(182,185),...range(219,230)],['M4×16',202,203,216,217,218],['原版控制板',206],['阿卡板',207],['快装连接座',208],['外罩主体',209],['提手手把',210],['提手',211],['GPS 天线',212],['GPS 支架',213],['附件燕尾座',214,215]])part(ids,name);
 const A=[0,-1,0],B=[0,1,0],C=[0,0,1],D=[0,0,-1],L=[-1,0,0],R=[1,0,0];
 const add=(title,groups,desc,warn='',test=-1)=>list.push({title,groups,desc,warn,test,ids:groups.flatMap(g=>g[0])});
-add('定位 RA 减速器',[[RA,B,15]],'从一只完整的 S14 减速器开始。输出端以后接阿卡板，输入端装传动轴和法兰。此处用原图完整总成表示，不演示拆卸减速器。','先索取供货型号、两端尺寸图、减速比和附件清单，尤其确认是否包含波发生器与法兰。');
+add('定位 RA 减速器',[[RA,B,15]],'从一只完整的 S14 减速器开始。输出端以后接阿卡板，输入端装传动轴和法兰。此处用原图完整总成表示，不演示拆卸减速器。','先做 DEC 首件。此处沿用原图 RA 在前的演练顺序。');
 add('装入传动轴与法兰',[[[53],A,38],[[49],A,65],[[50],A,82]],'沿中心轴观察 43 mm 传动轴、输入端法兰和油封的层次。零件依次移到原模型位置。','法兰座孔 Ø22，原 BOM 油封外径 30。不能直接照单购买。还需量轴径、密封座深度及实物唇口。',8);
 add('定位 RA 传动板',[[[62],A,36],[[177,178,179],A,65],[[202,203],A,65]],'传动板有三个安装孔。其余两颗短螺钉直接到法兰。观察大圆弧与法兰肩部的配合。','法兰根部与传动板存在小范围模型重叠。另须在本步前试验工序 136、137 预穿电机钉。',5);
 add('放置制动轴的小轴承',[[[95],A,24]],'将 5×9×3 轴承对准 RA 传动板背面的台阶孔。查看沉孔前方的局部避让。','孔径 9.02，名义直径间隙 0.02，轴承比台阶深度多 0.5。需要确认轴承定位方式。',2);
@@ -739,9 +739,9 @@ add('制动组件与 RA 合装',[[[83,84,85],B,40]],'把刚才的组件移到 RA
 add('装配 RA 电机',[[[51,54,63,65,67],A,54],[[79,80,81],B,36]],'电机配三根铜柱及 20 齿轮。将电机组件靠向 RA 传动板，核对带轮与皮带的轴向位置。','工序 47、49 的两颗螺钉不能按此动画直装。预穿方案见工序 136 至 138。');
 add('安装 RA 外壳侧板',[[[171],B,48],[range(196,201),B,74]],'观察六颗长螺钉从外壳板穿过减速器本体，进入输入法兰 C 组孔的位置。','六个 Ø3.7 孔有用途。先确认螺纹及有效深度，不能按未使用光孔交付。',0);
 const decStart=list.length;
-add('定位 DEC 减速器',[[DE,D,15]],'切换到第二套减速器，已完成的 RA 组件暂时移出画面。DEC 输出端以后安装快装连接座。','两个减速器的接口应分别确认。这里沿用原图的安装姿态。');
+add('定位 DEC 减速器',[[DE,D,15]],'切换到第二套减速器，已完成的 RA 组件暂时移出画面。DEC 输出端以后安装快装连接座。','首套只需 1 台 S14。核对 100 比、Ø8 孔、3 mm 键槽。先用 06 和 07 静态对孔，图中仍是原装配姿态。');
 add('装入 DEC 轴与法兰',[[[150],C,35],[[145],C,61],[[146],C,76]],'沿 DEC 轴线装入传动轴、法兰与密封件。检查法兰的两组交错孔。','油封规格须实测。供货自带法兰时也要核对孔圈与止口。',8);
-add('定位 DEC 传动板',[[[152],C,38],[[180,181],C,65],[[216,217,218],C,65]],'与 RA 侧对照。两颗 M4×20 穿过传动板，另三颗 M4×16 直接固定法兰。','这块板只有两个装到法兰的通孔。图中另留一个空位，勿擅自补孔。');
+add('定位 DEC 传动板',[[[152],C,38],[[180,181],C,65],[[216,217,218],C,65]],'与 RA 侧对照。两颗 M4×20 穿过传动板，另三颗 M4×16 直接固定法兰。','工序 63 原位 #181 钉头陷入台阶。修正模型贴座后仍高出约 0.10 mm，先实测余隙。');
 add('安装 DEC 皮带与带轮',[[[159],C,28],[[151],C,48]],'检查 40 齿同步轮与 140 mm 皮带的相对高度。DEC 侧只有一个小带轮。','核对皮带节距、宽度、中心距和预紧调整空间。');
 add('安装 DEC 轴承座',[[[160,162],C,24],[[161],C,40],[[167],C,54],[[163,165],C,65]],'第二个三角座与 RA 共用同一种加工件。查看两根支撑柱在法兰上的落点。','模型中铜柱落座高度相差约 0.1 mm。确认支撑长度与紧固方式。',9);
 add('加入 DEC 电机',[[[147,149,153,155,157],C,54],[[168,169,170],D,40]],'将第二个电机、三根隔柱和小轮放到传动板上。检查开窗范围及穿带方向。','带轮高度和顶丝可达性需要实物试装。');
@@ -752,7 +752,7 @@ add('RA 与 DEC 合装',[[range(182,185),B,42]],'两块外壳板垂直拼合，�
 add('检查原版电控空间',[[[206],A,38],[[212,213],A,60]],'显示原版主板、GPS 天线和支架，用于理解机内空间。Redbank 计划使用的 FYSETC E4 没有装进这个模型。','原版主板未公开 PCB。替换方案需另核对尺寸、接口、走线、回零传感器及安装盒。');
 add('套上外罩',[[[209],C,135],[range(223,230).filter(i=>[224,226,227,228].includes(i)),B,42],[[223,225,229,230],D,42],[[219],R,30],[[220],L,30]],'外罩只显示主体。顶部和侧面螺钉按原装配位置排列，点击“隐藏外罩”可继续查看内部。','原外罩 STEP 混有重复螺母和两个小实体。本动画直入会撞机芯，试验斜移方案见工序 218、222。');
 add('添加提手和附件座',[[[210,211],A,52],[[214],L,34],[[215],R,34]],'可选外部附件。左右燕尾座各一，提手由两个独立文件组成。','手把和提手分件六向直装均受阻，原图缺固定方案。不要把未经验证的提手当作承重吊点。');
-add('核对 RA 阿卡板',[[[207],B,42],[[221,222],B,68]],'阿卡板沿 RA 轴靠近输出面。长槽内的两颗螺钉按原模型展示，点击试装查看内部冲突。','疑似顶到反向内螺钉，轴向重叠 5.4 mm。请索取可用孔圈和允许旋入深度，勿照图直接锁紧。',1);
+add('核对 RA 阿卡板',[[[207],B,42],[[221,222],B,68]],'阿卡板沿 RA 轴靠近输出面。长槽内的两颗螺钉按原模型展示，点击试装查看内部冲突。','原位重叠 5.4 mm。候选装法改对 Ø23 外圈，两钉各外移 3 mm，需核 9.1 mm 旋入量。',1);
 add('核对 DEC 快装连接座',[[[208],D,44]],'圆形快装座装在 DEC 输出端，带凸键的一侧朝外。六个孔之间相隔 60°。','原装配的两组孔相差 2.5°。试装页可对照旋转前后。模型缺这六颗固定螺钉。',10);
 add('检查整机与未决接口',[],'完成原版机械布局演练。旋转整机，检查两个输出端、外壳和附件。可切回总览拆开，或逐项核对采购记录。','仅展示 v0.12 有模型的部件。缺失的连接件、夹座、底座和 Redbank 电控仍需补齐，尚未通过实物验证。');
 
@@ -771,9 +771,9 @@ const tests=[
 ];
 const categories=['传动与支撑','制动与连接','加工件与外罩','输出与电控'];
 const goods=[
-[0,'S14-100-8-3 总成','2','两端接口图、法兰、波发生器、实际速比',0,0],
+[0,'S14-100-8-3 总成','2','整机 2 套，首轮 1 套。核 100 比、Ø8 孔、3 mm 键槽、附件和全检报价',0,0],
 [0,'43 mm 传动轴','2','核对 Ø8、D 面长度与配套孔',53,8],
-[0,'骨架油封','2','座孔 Ø22 与 BOM Ø30 冲突，厚度未定',50,8],
+[0,'骨架油封','2','模型 8×22×6 与 BOM 8×30×7 冲突，等法兰与密封方案',50,8],
 [0,'17HM15-0904S','2','轴伸、步距角、电流和插头',51],
 [0,'2GT 20 齿轮','3','电机两只、制动器一只，核对轴孔',54],
 [0,'2GT 40 齿轮','2','Ø8 轴孔、宽度与顶丝位置',71],
@@ -791,12 +791,12 @@ const goods=[
 [1,'M4×12','待核','原表仅 4，模型另有外罩和输出端，需逐处定长度',221,1],
 [2,'01 · 制动器轴承座','1','Ø13.02 名义间隙 0.02',72,3],
 [2,'02 · RA 传动板','1','肩部过渡与轴承台阶',62,5],
-[2,'03 · DEC 传动板','1','两个安装通孔，检查带轮避让',152],
-[2,'04 · 传动轴承座','2','上端螺钉有效啮合、铜柱',76,4],
+[2,'03 · DEC 传动板','1','首轮 1 件，试 #181 贴座后头部及带轮余隙',152],
+[2,'04 · 传动轴承座','2','首轮 1 件，核轴承限位与柱两端啮合',76,4],
 [2,'05 · RA 外壳侧板','1','止口、六个锁紧孔、方螺母孔距',171,6],
-[2,'06 · DEC 外壳底板','1','方螺母槽底深 3，确认基准面',172,7],
-[2,'07 · 输入法兰','0 或 2','有匹配的随货法兰可免做，否则确认 C、D 组螺纹',49,0],
-[2,'08 · 阿卡板','1','孔圈、盲孔底余厚 0.30、夹座宽度',207,1],
+[2,'06 · DEC 外壳底板','1','首轮 1 件，先对止口与 Ø65 孔圈，确认槽深基准',172,7],
+[2,'07 · 输入法兰','0 或 2','首轮 0 或 1 件，核随货法兰、油封与 C/D 孔牙深',49,0],
+[2,'08 · 阿卡板','1','RA 后续试 Ø23 外圈，先核 9.1 mm 允许旋入量与盲孔余厚',207,1],
 [2,'09 · 快装连接座','1','中心螺纹和两侧孔须配实际夹具',208,10],
 [2,'外罩与可选提手、附件座','按需','打印前分离外罩内多余实体。改板后重新确认开口',209],
 [3,'极轴底座与三脚架','各 1','核对 39 mm 阿卡接口、调节范围和锁紧空间',207],
@@ -839,6 +839,8 @@ const dark=[51,147,58,61,151,50,146,211],gold=[63,65,67,69,70,73,74,75,153,155,1
 function color(i){return i===209?0x284a5d:i===206?0x1d705e:dark.includes(i)?0x2c3541:gold.includes(i)?0xe3a84b:blue.includes(i)?0x337e8c:[207,208,210,214,215].includes(i)?0x354653:fast.includes(i)?0x677481:[0,96,47,143].includes(i)?0x758997:[49,145].includes(i)?0xa8b4c3:0xc6cdd1}
 const reduce=i=>i<=48||(i>=96&&i<=144),gFor=i=>reduce(i)?i<96?RA:DE:[i];
 const stepOf=i=>list.findIndex(s=>s.ids.includes(i));
+let decView=location.hash==='#dec'?1:0;
+const decOffsets=new Map([[172,-34],[145,30],[152,54],[161,78]]);
 let mode=4,step=0,test=0,phase=.58,selected=-1,solo=false,hide=false,ghost=false,clip=false,clipAt=.5,span=300,playing=false,start=0,speed=1,raf=0,full=false,bounds=new T.Box3(),size=V(),ctr=V(),saved={},category=0,autoStop=true;
 const KEY='redbank-e-stars-v012';
 try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
@@ -896,7 +898,13 @@ function pose(i,p){
   else {show=i===208||i===142;accent=i===208}
  }
  let chosen=selected>=0&&gFor(selected).includes(i);
- if(mode===3){show=selected>=0?chosen:true}
+ if(mode===3){
+  show=selected>=0?chosen:!decView||DE.includes(i)||i===172||i===145||(decView===2&&decOffsets.has(i));
+  if(decView&&selected<0&&decOffsets.has(i)){
+   accent=true;
+   if(decView===2)shift.z=decOffsets.get(i);
+  }
+ }
  if(hide&&cover.includes(i))show=false;
  if(solo)show=chosen;
  return {show,shift,chosen,accent}
@@ -1005,7 +1013,7 @@ function side(){
  const t=tests[test];$p.innerHTML='<div class="eyebrow">局部试装　/　'+pad(test+1)+' · 11</div><h1>'+t[0]+'</h1><p>'+t[1]+'</p><div id="result" class="card"></div><div class="warn">'+t[2]+'</div><small>'+(test===10?'根据 CAD 孔圈半径和夹角计算孔心距。':test===1?'同轴圆柱布尔求交不稳定，此处按螺钉轴向投影重叠量计算。':'Open CASCADE · 两个刚体每 1 mm 求交一次，仅末段 15 mm。')+' 只检查所选配合，不能据此判定整机合格。</small><div id="calculator"></div><h2>选择接口</h2><div class="list">'+tests.map((a,j)=>'<button class="'+(j===test?'on':'')+'" onclick="lab(\'t'+j+'\')"><i>'+pad(j+1)+'</i><span>'+a[0]+'</span><strong>'+(j===1?'顶碰':j===0?'查螺纹':j===8?'查规格':[6,7,10].includes(j)?'偏心':j===5?'重合':'核公差')+'</strong></button>').join('')+'</div>';
  $f.innerHTML=btn('查看关联步骤','s'+list.findIndex(x=>x.test===test))+btn('下一处　→','next','main');result();if([0,1,2,3,4,8,9].includes(test))calcUI(({8:5,9:4})[test]??test);
  }else{
- $p.innerHTML='<div class="eyebrow">采购前核对　/　本人记录</div><h1>零件与实测记录</h1><div class="info" id="done"></div><details id="calcbox" class="card"><summary>配合与螺钉试算</summary><div id="calculator"></div></details><small>标记表示你已核对该项。待核条目不宜直接照单购买。浏览器会尝试本地保存，建议导出备份。</small><div class="row" style="margin:13px 0">'+categories.map((n,j)=>btn(n,'g'+j,j===category?'on':'')).join('')+'</div>'+goods.map(([g,n,count,note,id,t],i)=>g===category?'<div class="card"><div class="check"><input type="checkbox" aria-label="核对'+n+'" data-check="'+i+'" '+(saved[i]?.ok?'checked':'')+'><div><b>'+n+'</b> · '+count+'<small>'+note+'</small></div></div><div class="check"><input type="text" aria-label="'+n+'记录" data-note="'+i+'" placeholder="型号、实测值或商家答复">'+(id!=null?btn('看件','p'+id):'')+(t!=null?btn('试装','t'+t):'')+'</div></div>':'').join('')+'<small>清单以机械接口为主，未包含完整电气采购和标准件分包方案。</small><input type="file" id="imp" accept=".json" hidden>';
+ $p.innerHTML='<div class="eyebrow">采购前核对　/　本人记录</div><h1>零件与实测记录</h1><div class="info" id="done"></div><div class="neutral"><b>首件 · DEC 赤纬轴</b><br>确认一套 Ø8 S14，同时印 06 底板、07 法兰对孔，再用 03 板、04 座静态试配。CNC 先分项询价，确认接口后再做金属首件。下方数量为整机合计。<div class="row">'+btn('06 + 07 对孔','d1',decView===1?'on':'')+btn('四件展开','d2',decView===2?'on':'')+btn('整机','d0',!decView?'on':'')+'</div><div class="row">'+btn('DEC 演练','s'+decStart)+btn('查 #181','r63')+'</div><a href="https://github.com/alan0x/redbank-harmonic-mount/blob/main/research/03-dec-first.md" target="_blank" rel="noopener">首件流程与打印文件 ↗</a></div><details id="calcbox" class="card"><summary>配合与螺钉试算</summary><div id="calculator"></div></details><small>标记表示你已核对该项。待核条目不宜直接照单购买。浏览器会尝试本地保存，建议导出备份。</small><div class="row" style="margin:13px 0">'+categories.map((n,j)=>btn(n,'g'+j,j===category?'on':'')).join('')+'</div>'+goods.map(([g,n,count,note,id,t],i)=>g===category?'<div class="card"><div class="check"><input type="checkbox" aria-label="核对'+n+'" data-check="'+i+'" '+(saved[i]?.ok?'checked':'')+'><div><b>'+n+'</b> · '+count+'<small>'+note+'</small></div></div><div class="check"><input type="text" aria-label="'+n+'记录" data-note="'+i+'" placeholder="型号、实测值或商家答复">'+(id!=null?btn('看件','p'+id):'')+(t!=null?btn('试装','t'+t):'')+'</div></div>':'').join('')+'<small>清单以机械接口为主，未包含完整电气采购和标准件分包方案。</small><input type="file" id="imp" accept=".json" hidden>';
  for(let e of $p.querySelectorAll('[data-check]'))e.onchange=()=>{let i=e.dataset.check;(saved[i]??={}).ok=e.checked;save();done()};
  for(let e of $p.querySelectorAll('[data-note]')){let i=e.dataset.note;e.value=saved[i]?.note||'';e.oninput=()=>{(saved[i]??={}).note=e.value;save()}}
  $('imp').onchange=async e=>{try{let f=JSON.parse(await e.target.files[0].text());if(f.v!==KEY||!Array.isArray(f.rows)||f.rows.length!==goods.length)throw Error();if(confirm('用这份备份替换当前核对记录？')){saved={};f.rows.forEach((it,j)=>saved[j]={ok:it.ok===true,note:String(it.note||'')});save();side()}}catch{alert('请选择本程序导出的 JSON 备份。')}};
@@ -1074,7 +1082,7 @@ function play(){
 }
 function download(csv){
  let rows=goods.map(([g,n,count,note],i)=>({name:n,count,check:note,ok:!!saved[i]?.ok,note:saved[i]?.note||''}));
- let str=csv?'\ufeff'+[['零件','数量','核对要求','本人已核对','备注'],...rows.map(x=>[x.name,x.count,x.check,x.ok?'是':'否',x.note])].map(r=>r.map(x=>'"'+String(x).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n'):JSON.stringify({v:KEY,rows},null,2);
+ let str=csv?'\ufeff'+[['零件','数量','核对要求','本人已核对','备注'],...rows.map(x=>[x.name,x.count,x.check,x.ok?'是':'整机 2 套，首轮 1 套。核 100 比、Ø8 孔、3 mm 键槽、附件和全检报价',x.note])].map(r=>r.map(x=>'"'+String(x).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n'):JSON.stringify({v:KEY,rows},null,2);
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([str],{type:csv?'text/csv':'application/json'}));a.download='E_stars-核对记录.'+(csv?'csv':'json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 window.lab=function(code){
@@ -1109,6 +1117,7 @@ window.lab=function(code){
    if(conf!==undefined){calcUI(conf);$('calcbox').open=true;$p.scrollTop=0;
    if([0,2,3,4,5].includes(conf)){$('bore').value=calcValues[conf][0];$('od').value=calcValues[conf][1];$('od').oninput()}}
   }return}
+ if(k==='d'&&mode===3&&[0,1,2].includes(j)){decView=j;page();return}
  if(k==='g'){category=j;side();return}
  if(k==='s'){mode=1;step=j;phase=0}
  if(k==='t'){mode=2;test=j;phase=j===10?0:1}
@@ -1116,6 +1125,7 @@ window.lab=function(code){
  page();
  if(k==='s'){manual=true;play()}
 };
+window.addEventListener('hashchange',()=>{if(location.hash==='#dec'){decView=1;window.lab('m3')}});
 $('help').onclick=()=>$('helpbox').showModal();
 $('cam').onchange=()=>fit();
 $('ghost').onclick=()=>{ghost=!ghost;progress()};
@@ -1211,11 +1221,11 @@ const cases=[
  [[220,176,182],[220,176,182,218],'先将主板沿 X− 错开 5 mm，从 Y+ 侧推进 125 mm，再沿 X+ 回正 5 mm，沿 Y− 推完 5 mm。天线和支架随后从 Y+ 入罩。天线末段 6 mm 贴面，支架终点与罩重合约 0.062 mm³。'],
  [[47,49,136,137,138,139,140,209,210,211],[47,49,136,137,138,209,210],'先在裸板上预穿 #79、#81，再带板就位。#81 浮起 0.5 mm 时距法兰仅约 0.11 mm。仍须处理法兰肩部，实测留钉和起牙。整台电机先装会挡住 #177、#178。'],
  [[5,6,7,8,37,215],[5,37,215,136],'制动小轮 #60 与 #179 到位仍重合。先核对螺钉头高、沉孔及带轮轴向位置。换序无法消除此处重合。'],
- [[63,216],[63,216],'核对 #181 的头部、台阶孔和孔轴位置，先做单件试配。'],
+ [[63,216],[63,216],'原图 #181 头部陷入台阶约 0.069 mm。模拟贴座后重合消失，实测头部突出量及带轮余隙。'],
  [[105,106,141,142],[106,141,142,176,182],'在机芯上可先放支架，再放天线。若先装进外罩，障碍物和装入方向会变化。'],
  [[107,145,146,217,218,219,170,171,172,173,174,175,221,222,223],[107,134,145,220,176,182,218,222],'单独套罩沿六个轴向均受阻。工序 218 带电子件，222 只装空罩。主板入罩看 220，GPS 支架终点仍有微量重合。斜的是轨迹，外罩姿态不变。FYSETC E4 与线束未加入。'],
  [[118,119,143,144,166,167,168,169],[119,143,144,169],'手把与提手分件沿六向均受阻。整组移入只说明外部空间，内部连接与装法仍待确认。'],
- [[123,124],[123,124],'螺钉顶到减速器内部反向紧固件，轴向重叠约 5.4 mm。请核对实际可用孔深。'],
+ [[123,124],[123,124],'原图内圈轴向重叠约 5.4 mm。候选装法对 Ø23 外圈，两钉各外移 3 mm。仍需核 9.1 mm 旋入量。'],
  [[125],[],'快装座可贴合，六个紧固件缺模。用 Ø4 检查棒沿输出孔轴线测试，原姿态六孔均干涉。绕 +Z 转 2.5° 后均可通过座板，仍须核对旋入深度。'],
  [[96,101,103],[96,101,103],'检查四方螺母及螺钉偏心。先校正装配定位，再决定是否需要改孔。'],
  [[99],[99,126,127,128,129,130],'按 Y− 侧合入未检出重合，注意先完成三角座紧固，合拢后部分螺钉不可达。']
@@ -1263,7 +1273,7 @@ function routeStatus(){
  $('shell').disabled=true;$('ghost').textContent=(opNow().m.includes(209)||opNow().bend)?(ghost?'半透明罩':'实心罩'):h?(ghost?'半透明障碍':'实心障碍'):'透视'
 }
 
-try{await decode();gotoRoute(47);new ResizeObserver(()=>fit(false)).observe(ui);$('load').remove()}
+try{await decode();if(decView)window.lab('m3');else gotoRoute(47);new ResizeObserver(()=>fit(false)).observe(ui);$('load').remove()}
 catch(e){$('load').textContent='加载失败。请用新版 Chrome 或 Edge 打开，确认启用了 WebGL。'+e.message;console.error(e)}
 
 </script></body></html>

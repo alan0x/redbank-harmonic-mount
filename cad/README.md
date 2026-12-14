@@ -2,6 +2,8 @@
 
 上游为 neko_null 的 [E_start_assembly_v0.12.stp](https://github.com/wuhuqif176/E_start_harmonic_mount/blob/5c13df17457c129231cc5f62b623b28f67cd2535/hardware/cad/E_start_assembly_v0.12.stp)，GPL-3.0。2026-12-11 从该版模型拆出下列独立 STEP，保留局部坐标和原图问题。仓库内 [整机 STEP 压缩包](upstream/E_start_assembly_v0.12.stp.gz) 解压后可用 CAD 软件打开。另一个 analysis-mesh.gz 是 2026-12-13 碰撞分析专用网格，不用于加工。
 
+首轮请看 [DEC 四件打印与 CNC 询价](dec-fit/README.md) 和 [单轴流程](../research/03-dec-first.md)。
+
 **编号体系不同。** 文件尾号是零件定义号。装配台中的 # 是实例编号。如尾号 54 对应 RA 传动板 #62。加工单序号只对应历史说明中的位置。
 
 |加工单|STEP 文件|原装配引用数|拆件实体数|

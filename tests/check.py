@@ -52,3 +52,23 @@ with tempfile.TemporaryDirectory() as directory:
     subprocess.run([sys.executable,'build.py',str(out)],cwd=root/'tooling',check=True)
     assert out.read_bytes()==(root/'docs/index.html').read_bytes()
 print('PASS | 14 STEP parts | 223 operations | 61 screws | offline viewer | Markdown links')
+
+# Match the assembled procurement table, including the order used for saved records.
+import ast
+import struct
+app = (root/'tooling/app.js').read_text()
+goods = app.split('const goods=[',1)[1].split('];',1)[0]
+items = ast.literal_eval('[' + goods.replace('null','None') + ']')
+assert [item[1:4] for item in items] == [row[:3] for row in table('E_stars-采购核对表.csv')]
+assert '06 + 07 对孔' in app and '四件展开' in app
+samples = sorted((root/'cad/dec-fit').glob('*.stl'))
+assert [s.name[:2] for s in samples] == ['03','04','06','07']
+for sample,ref in zip(samples,[(51.418,41,6.5),(40,28.71,6),(104,105,8),(73,73,14.6)]):
+    data = sample.read_bytes()
+    n = struct.unpack_from('<I',data,80)[0]
+    assert len(data) == 84 + 50*n and n > 0
+    tris = [t[3:12] for t in struct.iter_unpack('<12fH',data[84:])]
+    for i,mm in enumerate(ref):
+        axis = [v for t in tris for v in t[i::3]]
+        assert abs(min(axis))<0.001 and abs(max(axis)-mm)<0.02, sample
+print('PASS | DEC 4 fit models | purchase row order and notes')

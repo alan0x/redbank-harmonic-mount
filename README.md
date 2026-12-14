@@ -1,8 +1,8 @@
 # Redbank III · 谐波赤道仪复刻预研
 
-[三维装配台](https://alan0x.github.io/redbank-harmonic-mount/)　·　[DEC 单轴试验](research/03-dec-first.md)　·　[零件索引](cad/README.md)　·　[装配路径](research/02-paths.md)　·　[复算说明](tooling/README.md)
+[直接看 DEC 首件](https://alan0x.github.io/redbank-harmonic-mount/#dec)　·　[三维装配台](https://alan0x.github.io/redbank-harmonic-mount/)　·　[DEC 单轴试验](research/03-dec-first.md)　·　[零件索引](cad/README.md)　·　[装配路径](research/02-paths.md)　·　[复算说明](tooling/README.md)
 
-以 neko_null 的 [E_stars v0.12](https://github.com/wuhuqif176/E_start_harmonic_mount/tree/5c13df17457c129231cc5f62b623b28f67cd2535) 为基准，研究第三红岸观测节点能否用外购谐波减速器组装赤经轴（RA）和赤纬轴（DEC）。第一步先确认一套 DEC 的接口，再决定哪些零件需要加工。
+以 neko_null 的 [E_stars v0.12](https://github.com/wuhuqif176/E_start_harmonic_mount/tree/5c13df17457c129231cc5f62b623b28f67cd2535) 为基准，研究第三红岸观测节点能否用外购谐波减速器组装赤经轴（RA）和赤纬轴（DEC）。第一步确认一套 Ø8 输入的 S14 样件，同时打印 DEC 接口样板、询单件 CNC 价格。先看 [DEC 首件流程](research/03-dec-first.md) 和 [四件打印清单](cad/dec-fit/README.md)。
 
 > [!WARNING]
 > **当前状态为数字样机，尚未实装。** 模型中仍有 5 项途中受阻、8 项到位冲突。未完成采购放行、实物配合、负载、断电制动或跟踪验证。不要将历史稿直接作为加工或接线指令。
@@ -15,7 +15,7 @@
 
 |要回答的问题|入口|当前证据|
 |---|---|---|
-|暂不 CNC、不打印，可以先做什么？|[单轴计划](research/03-dec-first.md) · [首件实测表](data/first-article.csv)|确认接口和电机，再解决支架、法兰、轴承座与张紧|
+|第一套怎么采购、打印和发 CNC？|[单轴计划](research/03-dec-first.md) · [首件实测表](data/first-article.csv)|06、07 对孔 → 03、04 试配 → 金属单轴台架|
 |拆件与原模型是否一致？|[STEP 与 CNC 独立复核](research/01-step-cnc.md) · [CAD 索引](cad/README.md)|14 个拆件，9 种 CNC 件，109 段完整圆柱孔壁|
 |每一步能否放进去？|[路径报告](research/02-paths.md) · [逐件明细](data/E_stars-路径明细.csv) · [表面接触](data/E_stars-连续接触.csv)|217 个叶引用，125 项基准工序，98 个独立对照|
 |哪些螺钉必须先紧？|[工具通道及截止工序](data/E_stars-螺钉工具.csv)|61 处已建模螺钉，31 处完工后细杆工具不可达|
@@ -40,6 +40,7 @@
 
 - [x] 整机拆件、孔表、历史稿勘误及零件定义与装配实例映射。
 - [x] 直线移入、三段主板路径、工具通道、贴面接触及换序对照。
+- [x] Ø8 版本图纸与主要孔圈对照、DEC 四件 STL、#181 贴座复算。
 - [ ] S14 样件验收，确定真实速比、输入法兰与两端孔深。
 - [ ] 完成 DEC 支撑和联动，再验证 RA 预穿、带轮与制动。
 - [ ] 整机运行扫角，加入线束、负载、回零、限位和跟踪实测。
