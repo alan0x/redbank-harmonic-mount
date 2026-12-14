@@ -139,6 +139,7 @@ async function decode(){
 }
 const zUp=[1.12,.86,-.51],raView=[.68,-1,.62],dcView=[.55,-.8,1.12];
 function viewDir(){
+ if(mode===3&&decView===2&&selected<0&&$('cam').value==='default')return [0.55,1,-.23];
  if(mode===4&&$('cam').value==='default'){const o=opNow();return Math.abs(o.d)===2?[.83,Math.sign(o.d)*.34,.67]:Math.abs(o.d)===3?[.9,-.67,Math.sign(o.d)*.41]:[.39,-1,.45]}
  return ({ra:[0,1,.001],dec:[.001,0,-1],back:raView,top:[.001,.001,1],side:[1,0,0]})[$('cam').value] || (mode===2?tests[test][5]:mode===1?(step===0||step===10?[.65,1,.62]:step<decStart?raView:step<join?(step>=17?[.65,-.4,-1]:dcView):step===24?[.35,.22,-1]:zUp):zUp)
 }
@@ -190,6 +191,7 @@ function pose(i,p){
 }
 function smooth(x){x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
 function arrange(){
+ $d.classList.toggle('sample',mode===3&&decView>0&&selected<0);
  if(mode===4)return routeArrange();toolGroup.visible=false;
  let box=new T.Box3();meshes.forEach(m=>{
   const {id:i,b}=m.userData,{show,shift,chosen,accent}=pose(i,phase);m.visible=show;if(!show)return;
@@ -220,7 +222,10 @@ function fit(reset=true){
  let asp=ui.clientWidth/ui.clientHeight;
  span=mode===2&&!solo?tests[test][4]*Math.max(1,1/asp)*1.25:Math.max(wd/asp,ht)*1.15;
  if(ui.clientHeight<625)span*=1.24;
- if(mode===3&&ui.clientHeight<530)span*=1.22;
+ if(mode===3&&decView>0&&selected<0){
+  const room=ui.clientHeight;
+  span=Math.max(span,ht*room/Math.max(room*.40,room-2*(Math.max(58,$d.offsetHeight+19))));
+ }else if(mode===3&&ui.clientHeight<530)span*=1.22;
  
  cam.zoom=1;resize();ctrl.update()
 }
@@ -312,6 +317,12 @@ function controls(){
  if(mode===4)return routeControls();
  const t=mode===2;let label=t?(test===10?'原姿态':'离位 15 mm'):mode===0?'合拢':'移入前';
  $d.innerHTML='<div class="controls">'+(mode===3?'<b>名义配合速算</b>':btn(playing?'Ⅱ 暂停':mode===1?'▶ 连播':'▶ 播放','play','main')+btn('重放','replay'))+(mode===1?'<select id="jump" style="max-width:138px;padding:4px;font-size:12px" aria-label="切换步骤">'+list.map((s,i)=>'<option value="'+i+'" '+(i===step?'selected':'')+'>'+pad(i+1)+' '+s.title+'</option>').join('')+'</select>':'')+(mode===1?btn('整机参照','full',full?'on':''):'')+'<span class="grow"></span><span class="legend">'+(t?'<span><i class="dot" style="background:#d96731"></i>移动件</span><span><i class="dot" style="background:#47869a"></i>参照件</span>':mode===0?btn('整机','close')+btn('拆开','open'):mode===1?'<span><i class="dot" style="background:#e8a13f"></i>本步新增</span>':'')+'</span></div>'+(mode===3?'<div class="metric"><label>孔内径 mm<input id="bore" type="number" min="0" step=".001" value="9.02"></label><label>零件外径 mm<input id="od" type="number" min="0" step=".001" value="9"></label></div><div id="fitval"></div>':'<div class="bar"><small>'+label+'</small><input type="range" id="slide" aria-label="装配进度" min="0" max="'+(t&&test!==10?15:100)+'" value="0"><small>'+(mode===0?'分离':t&&test===10?'对孔':'原图位')+'</small><b id="num"></b></div>')+(clip?'<div class="bar"><small>剖切深度</small><input id="plane" type="range" aria-label="剖切深度" value="'+clipAt*100+'"></div>':'');
+ if(mode===3&&decView){
+  const hint=document.createElement('div');
+  hint.className='sampleHint';
+  hint.textContent=decView===1?'06 底板 · S14 · 07 输入法兰　｜　金色为试装件':'从下到上　06 底板 · S14 · 07 法兰 · 03 板 · 04 座';
+  $d.prepend(hint)
+ }
  if($('jump'))$('jump').onchange=e=>lab('s'+e.target.value);
  if($('slide'))$('slide').oninput=e=>{stop();phase=e.target.value/e.target.max;progress()};
  if($('plane'))$('plane').oninput=e=>{clipAt=e.target.value/100;render()};
